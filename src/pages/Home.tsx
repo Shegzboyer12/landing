@@ -3,11 +3,12 @@ import Footer from "../components/Footer";
 import Stickylogo from "../components/Stickylogo";
 import { assets } from "../asset/assets";
 import { FaLaptopCode, FaServer, FaLock, FaCloud } from "react-icons/fa";
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 
-const fadeInUp = {
+// 👇 Typed variant that supports `custom` prop
+const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 50 },
-  visible: (i = 0) => ({
+  visible: (i: number = 0) => ({
     opacity: 1,
     y: 0,
     transition: {
@@ -18,7 +19,60 @@ const fadeInUp = {
   }),
 };
 
+// 👇 Type for team member
+type TeamMember = {
+  name: string;
+  role: string;
+  img: string;
+};
+
 const Home = () => {
+  const services = [
+    {
+      Icon: FaLaptopCode,
+      title: "Software Development",
+      desc: "Custom applications tailored to your business needs...",
+    },
+    {
+      Icon: FaServer,
+      title: "Cloud Infrastructure",
+      desc: "Deploy and scale your systems with AWS, Azure, or GCP...",
+    },
+    {
+      Icon: FaLock,
+      title: "Cybersecurity",
+      desc: "Protect your data and systems with robust security...",
+    },
+    {
+      Icon: FaCloud,
+      title: "DevOps & Automation",
+      desc: "Optimize deployment with CI/CD pipelines...",
+    },
+  ];
+
+  const team: TeamMember[] = [
+    {
+      name: "Jane Doe",
+      role: "Chief Technology Officer",
+      img: assets.John,
+    },
+    {
+      name: "Michael Smith",
+      role: "Lead Backend Engineer",
+      img: assets.John,
+    },
+    {
+      name: "Emily Johnson",
+      role: "UX/UI Designer",
+      img: assets.John,
+    },
+    {
+      name: "David Brown",
+      role: "DevOps Engineer",
+      img: assets.John,
+    },
+  ];
+
   return (
     <div className="bg-gray-950 text-white font-sans">
       <Stickylogo />
@@ -37,6 +91,7 @@ const Home = () => {
           initial="hidden"
           animate="visible"
           variants={fadeInUp}
+          custom={0}
         >
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
             Empowering Innovations Through Technology
@@ -56,12 +111,12 @@ const Home = () => {
         whileInView="visible"
         viewport={{ once: true, amount: 0.3 }}
         variants={fadeInUp}
+        custom={0}
       >
         <div className="max-w-5xl mx-auto text-center">
           <h2 className="text-3xl font-bold mb-4">About Us</h2>
           <p className="text-gray-400 mb-6">
-            Founded in 2018, Black Silicon is a leader in providing
-            enterprise-grade IT solutions...
+            Founded in 2018, Black Silicon is a leader in providing enterprise-grade IT solutions...
           </p>
           <motion.img
             src="/images/about-illustration.svg"
@@ -84,34 +139,19 @@ const Home = () => {
         <div className="max-w-6xl mx-auto text-center">
           <h2 className="text-3xl font-bold mb-12">Our Services</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[FaLaptopCode, FaServer, FaLock, FaCloud].map((Icon, i) => (
+            {services.map(({ Icon, title, desc }, i) => (
               <motion.div
                 key={i}
                 className="bg-gray-800 p-6 rounded-xl hover:shadow-xl transition"
                 custom={i}
                 variants={fadeInUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
               >
                 <Icon className="text-4xl text-yellow-500 mb-4 mx-auto" />
-                <h4 className="text-xl font-semibold mb-2">
-                  {
-                    [
-                      "Software Development",
-                      "Cloud Infrastructure",
-                      "Cybersecurity",
-                      "DevOps & Automation",
-                    ][i]
-                  }
-                </h4>
-                <p className="text-gray-400 text-sm">
-                  {
-                    [
-                      "Custom applications tailored to your business needs...",
-                      "Deploy and scale your systems with AWS, Azure, or GCP...",
-                      "Protect your data and systems with robust security...",
-                      "Optimize deployment with CI/CD pipelines...",
-                    ][i]
-                  }
-                </p>
+                <h4 className="text-xl font-semibold mb-2">{title}</h4>
+                <p className="text-gray-400 text-sm">{desc}</p>
               </motion.div>
             ))}
           </div>
@@ -140,15 +180,9 @@ const Home = () => {
               transition={{ duration: 0.6 }}
             />
             <div className="space-y-6">
-              {[
-                "Experienced Team",
-                "Reliable Support",
-                "Quality Assurance",
-              ].map((title, i) => (
+              {["Experienced Team", "Reliable Support", "Quality Assurance"].map((title, i) => (
                 <motion.div key={i} custom={i} variants={fadeInUp}>
-                  <h4 className="text-xl font-semibold text-yellow-500">
-                    ✔ {title}
-                  </h4>
+                  <h4 className="text-xl font-semibold text-yellow-500">✔ {title}</h4>
                   <p className="text-gray-400 text-sm">
                     {
                       [
@@ -177,13 +211,11 @@ const Home = () => {
         <div className="max-w-4xl mx-auto space-y-10">
           {[
             {
-              quote:
-                "Black Silicon completely transformed our legacy systems into a modern cloud-based infrastructure. Highly recommended!",
+              quote: "Black Silicon completely transformed our legacy systems into a modern cloud-based infrastructure. Highly recommended!",
               name: "Sarah Johnson, CTO of FinLink",
             },
             {
-              quote:
-                "The team delivered on time and exceeded our expectations with the design and functionality of our new app.",
+              quote: "The team delivered on time and exceeded our expectations with the design and functionality of our new app.",
               name: "James Okoro, Founder of HypeTech",
             },
           ].map((item, i) => (
@@ -194,9 +226,7 @@ const Home = () => {
               variants={fadeInUp}
             >
               <p className="text-gray-300 italic">“{item.quote}”</p>
-              <h4 className="text-yellow-500 mt-4 font-semibold">
-                — {item.name}
-              </h4>
+              <h4 className="text-yellow-500 mt-4 font-semibold">— {item.name}</h4>
             </motion.div>
           ))}
         </div>
@@ -213,28 +243,7 @@ const Home = () => {
         <div className="max-w-6xl mx-auto text-center">
           <h2 className="text-3xl font-bold mb-12">Meet Our Team</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
-            {[
-              {
-                name: "Jane Doe",
-                role: "Chief Technology Officer",
-                img: assets.John,
-              },
-              {
-                name: "Michael Smith",
-                role: "Lead Backend Engineer",
-                img: assets.John,
-              },
-              {
-                name: "Emily Johnson",
-                role: "UX/UI Designer",
-                img: assets.John,
-              },
-              {
-                name: "David Brown",
-                role: "DevOps Engineer",
-                img: assets.John,
-              },
-            ].map((member, i) => (
+            {team.map((member, i) => (
               <motion.div
                 key={i}
                 className="bg-gray-800 p-6 rounded-xl text-center"
@@ -246,16 +255,14 @@ const Home = () => {
                   alt={member.name}
                   className="w-24 h-24 mx-auto rounded-full mb-4 object-cover"
                 />
-                <h4 className="text-lg font-semibold text-white">
-                  {member.name}
-                </h4>
+                <h4 className="text-lg font-semibold text-white">{member.name}</h4>
                 <p className="text-gray-400 text-sm">{member.role}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </motion.section>
-      {/* FOOTER */}
+
       <Footer />
     </div>
   );
