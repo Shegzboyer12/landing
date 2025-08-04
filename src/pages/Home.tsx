@@ -5,7 +5,6 @@ import { assets } from "../asset/assets";
 import { FaLaptopCode, FaServer, FaLock, FaCloud } from "react-icons/fa";
 import { motion, Variants } from "framer-motion";
 
-// 👇 Typed variant that supports `custom` prop
 const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 50 },
   visible: (i: number = 0) => ({
@@ -19,7 +18,7 @@ const fadeInUp: Variants = {
   }),
 };
 
-// 👇 Type for team member
+//  Type for team member
 type TeamMember = {
   name: string;
   role: string;
@@ -113,19 +112,30 @@ const Home = () => {
         variants={fadeInUp}
         custom={0}
       >
-        <div className="max-w-5xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-4">About Us</h2>
-          <p className="text-gray-400 mb-6">
-            Founded in 2018, Black Silicon is a leader in providing enterprise-grade IT solutions...
-          </p>
+        <div className="flex flex-col md:flex-row items-center max-w-5xl mx-auto gap-10 text-left">
+          {/* Improved Image on the Left */}
           <motion.img
-            src="/images/about-illustration.svg"
+            src={assets.data}
             alt="Tech illustration"
-            className="w-3/4 mx-auto"
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            className="w-64 md:w-72 rounded-2xl shadow-lg ring-1 ring-white/10 transition-transform duration-300 hover:scale-105"
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
           />
+
+          {/* Text on the Right */}
+          <div>
+            <h2 className="text-3xl font-bold mb-4">About Us</h2>
+            <p className="text-gray-400">
+              Founded in 2018,{" "}
+              <span className="text-orange-500 font-semibold">
+                Black Silicon
+              </span>{" "}
+              is a leader in providing enterprise-grade IT solutions tailored
+              for growing businesses. Our expert team delivers cutting-edge
+              results across software, cloud, and cybersecurity platforms.
+            </p>
+          </div>
         </div>
       </motion.section>
 
@@ -180,9 +190,15 @@ const Home = () => {
               transition={{ duration: 0.6 }}
             />
             <div className="space-y-6">
-              {["Experienced Team", "Reliable Support", "Quality Assurance"].map((title, i) => (
+              {[
+                "Experienced Team",
+                "Reliable Support",
+                "Quality Assurance",
+              ].map((title, i) => (
                 <motion.div key={i} custom={i} variants={fadeInUp}>
-                  <h4 className="text-xl font-semibold text-yellow-500">✔ {title}</h4>
+                  <h4 className="text-xl font-semibold text-yellow-500">
+                    ✔ {title}
+                  </h4>
                   <p className="text-gray-400 text-sm">
                     {
                       [
@@ -211,11 +227,13 @@ const Home = () => {
         <div className="max-w-4xl mx-auto space-y-10">
           {[
             {
-              quote: "Black Silicon completely transformed our legacy systems into a modern cloud-based infrastructure. Highly recommended!",
+              quote:
+                "Black Silicon completely transformed our legacy systems into a modern cloud-based infrastructure. Highly recommended!",
               name: "Sarah Johnson, CTO of FinLink",
             },
             {
-              quote: "The team delivered on time and exceeded our expectations with the design and functionality of our new app.",
+              quote:
+                "The team delivered on time and exceeded our expectations with the design and functionality of our new app.",
               name: "James Okoro, Founder of HypeTech",
             },
           ].map((item, i) => (
@@ -226,7 +244,9 @@ const Home = () => {
               variants={fadeInUp}
             >
               <p className="text-gray-300 italic">“{item.quote}”</p>
-              <h4 className="text-yellow-500 mt-4 font-semibold">— {item.name}</h4>
+              <h4 className="text-yellow-500 mt-4 font-semibold">
+                — {item.name}
+              </h4>
             </motion.div>
           ))}
         </div>
@@ -255,7 +275,9 @@ const Home = () => {
                   alt={member.name}
                   className="w-24 h-24 mx-auto rounded-full mb-4 object-cover"
                 />
-                <h4 className="text-lg font-semibold text-white">{member.name}</h4>
+                <h4 className="text-lg font-semibold text-white">
+                  {member.name}
+                </h4>
                 <p className="text-gray-400 text-sm">{member.role}</p>
               </motion.div>
             ))}
