@@ -175,7 +175,7 @@ const About = () => {
     <div>
       <div className="flex items-center">
         <p className="text-5xl font-bold">
-          <CountUp start={0} end={25} duration={2} enableScrollSpy scrollSpyDelay={200} />
+          <CountUp start={0} end={25} duration={1} enableScrollSpy scrollSpyDelay={200} />
         </p>
         <p className="text-3xl font-bold mt-3">+</p>
       </div>

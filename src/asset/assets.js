@@ -14,6 +14,7 @@ import Network from "../asset/Network.png"
 import menu_icon from "../asset/menu_icon.png"
 import dropdown_icon from "../asset/dropdown_icon.png"
 import John from "../asset/John.png"
+import data from "../asset/data.png"
 
 export const assets = {
     access_solutions_logo,
@@ -31,5 +32,6 @@ export const assets = {
     Network,
     menu_icon,
     dropdown_icon,
-    John
+    John,
+    data
 }
