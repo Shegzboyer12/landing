@@ -4,34 +4,8 @@ import { assets } from "../asset/assets";
 import Expertise from "../components/Expertise";
 import { motion } from "framer-motion";
 import CountUp from "react-countup";
+import { Link } from "react-router-dom";
 
-const values = [
-  {
-    title: "IT Platform Deployment And Support",
-    description:
-      "We offer seamless IT platform deployment and ongoing support to ensure your systems operate at peak efficiency and security",
-  },
-  {
-    title: "Research And Development",
-    description:
-      "Our commitment to innovation drives us to continously develop and refine advanced solutions to meet evolving industry demands.",
-  },
-  {
-    title: "Training and Strategic Representation",
-    description:
-      "We provide training to empower your team with the knowledge needed to harness our solutions effectively. Our strategic representation services ensure your growth.",
-  },
-  {
-    title: "Advisory Services",
-    description:
-      "Leverage our expertise to make informed decisions about your technological infrastructure, ensuring optimal performance and growth",
-  },
-  {
-    title: "Compliance Advisory",
-    description:
-      "Stay compliant with industry regulations and standards through our expert guidance and support",
-  },
-];
 
 // Animation Variants
 const fadeLeft = {
@@ -65,10 +39,7 @@ const About = () => {
         <p className="text-sm text-orange-500 font-semibold mb-2 ml-4">About</p>
         <h3 className="text-5xl font-bold text-white mb-6 ml-4">Who We Are</h3>
         <p className="ml-4 mb-4 w-full md:w-7/12 lg:w-5/12">
-          Black Silicon Limited was founded in May 2018 by an industry veteran with over two decades of experience in the electronic payment space.
-        </p>
-        <p className="ml-4 w-full md:w-7/12 lg:w-5/12">
-          These professionals were meticulously trained to understand clients&apos; needs and resolve complex issues by providing cost-effective and innovative solutions.
+          Black Silicon is a leading multi-regional technology solutions provider. We specialize in AI innovation, fintech platforms, telecom messaging systems, and enterprise-grade software, empowering governments, financial institutions, and startups to navigate the future of digital transformation.
         </p>
       </motion.div>
 
@@ -125,24 +96,56 @@ const About = () => {
       <hr className="my-6 border-gray-700 max-w-7xl mx-auto" />
 
       {/* SERVICES */}
-      <motion.div
-        className="py-8 text-gray-300"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        variants={fadeLeft}
-      >
-        <p className="text-md text-orange-500 font-semibold mb-2 ml-5">Our Services</p>
-        <h1 className="text-7xl font-bold ml-5">WHAT WE DO</h1>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 p-6 text-gray-200">
-          {values.map((value, idx) => (
-            <div key={idx} className="bg-[#101c1c] rounded-xl p-6 space-y-2 shadow-md">
-              <h3 className="text-xl font-bold text-orange-500">{value.title}</h3>
-              <p className="font-semibold leading-relaxed">{value.description}</p>
-            </div>
-          ))}
-        </div>
-      </motion.div>
+<motion.div
+  className="py-8 text-gray-300"
+  initial="hidden"
+  whileInView="visible"
+  viewport={{ once: true }}
+  variants={fadeLeft}
+>
+  <p className="text-md text-orange-500 font-semibold mb-2 ml-5">Our Services</p>
+  <h1 className="text-7xl font-bold ml-5">WHAT WE DO</h1>
+
+  {/* Domains of Expertise */}
+  <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-6 p-6 text-gray-200">
+    <div className="bg-[#101c1c] rounded-xl p-6 shadow-md">
+      <h3 className="text-xl font-bold text-orange-500">Artificial Intelligence & Data Intelligence</h3>
+      <ul className="list-disc list-inside leading-relaxed mt-2 font-semibold">
+        <li>AI-powered payment fraud detection</li>
+        <li>Predictive analytics and data mining</li>
+        <li>Natural language processing (NLP)</li>
+        <li>Conversational AI and voice assistants</li>
+      </ul>
+    </div>
+    <div className="bg-[#101c1c] rounded-xl p-6 shadow-md">
+      <h3 className="text-xl font-bold text-orange-500">Fintech & Payment Technologies</h3>
+      <ul className="list-disc list-inside leading-relaxed mt-2 font-semibold">
+        <li>Payment switching and gateway development</li>
+        <li>Integration with Visa, Mastercard, UnionPay, and NIBSS</li>
+        <li>Mobile money, USSD, and PSP systems</li>
+        <li>Financial inclusion solutions for emerging markets</li>
+      </ul>
+    </div>
+    <div className="bg-[#101c1c] rounded-xl p-6 shadow-md">
+      <h3 className="text-xl font-bold text-orange-500">Telecoms Messaging & VAS</h3>
+      <ul className="list-disc list-inside leading-relaxed mt-2 font-semibold">
+        <li>SMS, USSD, WhatsApp, and Voice solutions</li>
+        <li>VAS aggregation platforms (licensed under NCC Nigeria)</li>
+        <li>NanoBox: high-performance telecom messaging engine</li>
+        <li>Gaming, digital subscription, and enterprise alerts</li>
+      </ul>
+    </div>
+    <div className="bg-[#101c1c] rounded-xl p-6 shadow-md">
+      <h3 className="text-xl font-bold text-orange-500">Enterprise Software & Digital Transformation</h3>
+      <ul className="list-disc list-inside leading-relaxed mt-2 font-semibold">
+        <li>Custom enterprise application development</li>
+        <li>SaaS, PaaS, and serverless architecture</li>
+        <li>Blockchain and edge computing integration</li>
+        <li>Agile delivery, CI/CD pipelines</li>
+      </ul>
+    </div>
+  </div>
+</motion.div>
 
       <hr className="my-6 border-gray-700 max-w-7xl mx-auto" />
 
@@ -207,6 +210,63 @@ const About = () => {
         <h3 className="text-5xl font-bold text-white mb-6 ml-4">With Extensive Experience</h3>
         <Expertise />
       </motion.div>
+      {/* OUR CULTURE */}
+<motion.div
+  className="py-8 text-gray-300"
+  initial="hidden"
+  whileInView="visible"
+  viewport={{ once: true }}
+  variants={fadeUp}
+>
+  <p className="text-sm text-orange-500 font-semibold mb-2 ml-4">Our Culture</p>
+  <h3 className="text-5xl font-bold text-white mb-6 ml-4">Innovation is Our DNA</h3>
+  <div className="ml-4 mb-4 w-full md:w-10/12 lg:w-8/12">
+    <p className="mb-4">
+      At Black Silicon, innovation is more than a buzzword—it’s our DNA. We foster a culture of excellence, inclusion, and impact, where ideas thrive, learning is constant, and every team member contributes to shaping Africa’s digital future.
+    </p>
+    <ul className="list-disc list-inside space-y-2 font-semibold">
+      <li>💡 <strong>Innovation</strong> – We embrace curiosity and forward-thinking.</li>
+      <li>🤝 <strong>Collaboration</strong> – Great ideas emerge from great teamwork.</li>
+      <li>🛡️ <strong>Integrity</strong> – We lead with ethics, trust, and transparency.</li>
+      <li>🌍 <strong>Impact</strong> – We focus on solutions that empower economies and people.</li>
+      <li>📈 <strong>Growth</strong> – We invest in our people through mentorship and upskilling.</li>
+    </ul>
+    <p className="mt-4 italic font-light">“We’re not just building software—we’re building the future.” — Dr. Richard Omoniyi, CEO</p>
+  </div>
+</motion.div>
+{/* CAREERS */}
+<motion.div
+  className="py-8 text-gray-300"
+  initial="hidden"
+  whileInView="visible"
+  viewport={{ once: true }}
+  variants={fadeRight}
+>
+  <p className="text-sm text-orange-500 font-semibold mb-2 ml-4">Careers</p>
+  <h3 className="text-5xl font-bold text-white mb-6 ml-4">Join the Future of Technology</h3>
+  <div className="ml-4 mb-4 w-full md:w-10/12 lg:w-8/12">
+    <p className="mb-4">
+      At Black Silicon, we don’t just build software—we architect the digital economy. We're always looking for forward-thinking minds ready to explore AI, fintech, and telecom innovation.
+    </p>
+    <p className="mb-4">
+      Whether you're a coder, analyst, product manager, or strategist, there's a place for you in our mission to transform businesses across Africa and beyond.
+    </p>
+    <ul className="list-disc list-inside space-y-2 font-semibold">
+      <li>🌍 Work on national and international tech projects</li>
+      <li>🏠 Hybrid/remote-friendly teams across continents</li>
+      <li>📊 AI and data science-focused career growth</li>
+      <li>💼 Inclusive and impact-driven work culture</li>
+    </ul>
+    <p className="mt-4">
+      🔗 <strong>Explore open roles:</strong>{" "}
+      <Link to="mailto:careers@blacksillicon.com" className="text-orange-500 underline">
+        careers@blacksillicon.com
+      </Link>
+    </p>
+  </div>
+</motion.div>
+
+      <hr className="my-6 border-gray-700 max-w-7xl mx-auto" />
 
       <Footer />
     </div>

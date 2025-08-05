@@ -5,7 +5,6 @@ import { assets } from "../asset/assets";
 import { FaLaptopCode, FaServer, FaLock, FaCloud } from "react-icons/fa";
 import { motion, Variants } from "framer-motion";
 
-// 👇 Typed variant that supports `custom` prop
 const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 50 },
   visible: (i: number = 0) => ({
@@ -19,7 +18,7 @@ const fadeInUp: Variants = {
   }),
 };
 
-// 👇 Type for team member
+//  Type for team member
 type TeamMember = {
   name: string;
   role: string;
@@ -128,13 +127,10 @@ const Home = () => {
           <div>
             <h2 className="text-3xl font-bold mb-4">About Us</h2>
             <p className="text-gray-400">
-              Founded in 2018,{" "}
               <span className="text-orange-500 font-semibold">
                 Black Silicon
               </span>{" "}
-              is a leader in providing enterprise-grade IT solutions tailored
-              for growing businesses. Our expert team delivers cutting-edge
-              results across software, cloud, and cybersecurity platforms.
+               is a leading multi-regional technology solutions provider. We specialize in AI innovation, fintech platforms, telecom messaging systems, and enterprise-grade software, empowering governments, financial institutions, and startups to navigate the future of digital transformation.
             </p>
           </div>
         </div>
