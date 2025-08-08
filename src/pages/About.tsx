@@ -23,6 +23,45 @@ const fadeUp = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.7 } },
 };
 
+const services =[
+   {
+    title: "Artificial Intelligence & Data Intelligence",
+    items: [
+      "AI-powered payment fraud detection",
+      "Predictive analytics and data mining",
+      "Natural language processing (NLP)",
+      "Conversational AI and voice assistants",
+    ],
+  },
+  {
+    title: "Fintech & Payment Technologies",
+    items: [
+      "Payment switching and gateway development",
+      "Integration with Visa, Mastercard, UnionPay, and NIBSS",
+      "Mobile money, USSD, and PSP systems",
+      "Financial inclusion solutions for emerging markets",
+    ],
+  },
+   {
+    title: "Telecoms Messaging & VAS",
+    items: [
+      "SMS, USSD, WhatsApp, and Voice solutions",
+      "VAS aggregation platforms (licensed under NCC Nigeria)",
+      "NanoBox: high-performance telecom messaging engine",
+      "Gaming, digital subscription, and enterprise alerts",
+    ],
+  },
+  {
+    title: "Enterprise Software & Digital Transformation",
+    items: [
+      "Custom enterprise application development",
+      "SaaS, PaaS, and serverless architecture",
+      "Blockchain and edge computing integration",
+      "Agile delivery, CI/CD pipelines",
+    ],
+  },
+]
+
 const About = () => {
   return (
     <div>
@@ -95,7 +134,7 @@ const About = () => {
 
       <hr className="my-6 border-gray-700 max-w-7xl mx-auto" />
 
-      {/* SERVICES */}
+  {/* SERVICES */}
 <motion.div
   className="py-8 text-gray-300"
   initial="hidden"
@@ -108,44 +147,24 @@ const About = () => {
 
   {/* Domains of Expertise */}
   <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-6 p-6 text-gray-200">
-    <div className="bg-[#101c1c] rounded-xl p-6 shadow-md">
-      <h3 className="text-xl font-bold text-orange-500">Artificial Intelligence & Data Intelligence</h3>
-      <ul className="list-disc list-inside leading-relaxed mt-2 font-semibold">
-        <li>AI-powered payment fraud detection</li>
-        <li>Predictive analytics and data mining</li>
-        <li>Natural language processing (NLP)</li>
-        <li>Conversational AI and voice assistants</li>
-      </ul>
-    </div>
-    <div className="bg-[#101c1c] rounded-xl p-6 shadow-md">
-      <h3 className="text-xl font-bold text-orange-500">Fintech & Payment Technologies</h3>
-      <ul className="list-disc list-inside leading-relaxed mt-2 font-semibold">
-        <li>Payment switching and gateway development</li>
-        <li>Integration with Visa, Mastercard, UnionPay, and NIBSS</li>
-        <li>Mobile money, USSD, and PSP systems</li>
-        <li>Financial inclusion solutions for emerging markets</li>
-      </ul>
-    </div>
-    <div className="bg-[#101c1c] rounded-xl p-6 shadow-md">
-      <h3 className="text-xl font-bold text-orange-500">Telecoms Messaging & VAS</h3>
-      <ul className="list-disc list-inside leading-relaxed mt-2 font-semibold">
-        <li>SMS, USSD, WhatsApp, and Voice solutions</li>
-        <li>VAS aggregation platforms (licensed under NCC Nigeria)</li>
-        <li>NanoBox: high-performance telecom messaging engine</li>
-        <li>Gaming, digital subscription, and enterprise alerts</li>
-      </ul>
-    </div>
-    <div className="bg-[#101c1c] rounded-xl p-6 shadow-md">
-      <h3 className="text-xl font-bold text-orange-500">Enterprise Software & Digital Transformation</h3>
-      <ul className="list-disc list-inside leading-relaxed mt-2 font-semibold">
-        <li>Custom enterprise application development</li>
-        <li>SaaS, PaaS, and serverless architecture</li>
-        <li>Blockchain and edge computing integration</li>
-        <li>Agile delivery, CI/CD pipelines</li>
-      </ul>
-    </div>
+    {services.map((service, i) => (
+      <motion.div
+        key={i}
+        className="bg-[#101c1c] rounded-xl p-6 shadow-md hover:shadow-lg hover:shadow-orange-500/10 transition duration-300"
+        whileHover={{ scale: 1.02 }}
+        transition={{ type: "spring", stiffness: 300 }}
+      >
+        <h3 className="text-xl font-bold text-orange-500">{service.title}</h3>
+        <ul className="list-disc list-inside leading-relaxed mt-2 font-semibold">
+          {service.items.map((item, idx) => (
+            <li key={idx}>{item}</li>
+          ))}
+        </ul>
+      </motion.div>
+    ))}
   </div>
 </motion.div>
+
 
       <hr className="my-6 border-gray-700 max-w-7xl mx-auto" />
 

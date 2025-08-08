@@ -26,28 +26,6 @@ type TeamMember = {
 };
 
 const Home = () => {
-  const services = [
-    {
-      Icon: FaLaptopCode,
-      title: "Software Development",
-      desc: "Custom applications tailored to your business needs...",
-    },
-    {
-      Icon: FaServer,
-      title: "Cloud Infrastructure",
-      desc: "Deploy and scale your systems with AWS, Azure, or GCP...",
-    },
-    {
-      Icon: FaLock,
-      title: "Cybersecurity",
-      desc: "Protect your data and systems with robust security...",
-    },
-    {
-      Icon: FaCloud,
-      title: "DevOps & Automation",
-      desc: "Optimize deployment with CI/CD pipelines...",
-    },
-  ];
 
   const team: TeamMember[] = [
     {
@@ -105,7 +83,7 @@ const Home = () => {
 
       {/* ABOUT SECTION */}
       <motion.section
-        className="py-20 px-6 bg-gray-900"
+        className="py-20 px-6 bg-gray-950"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.3 }}
@@ -136,34 +114,6 @@ const Home = () => {
         </div>
       </motion.section>
 
-      {/* SERVICES SECTION */}
-      <motion.section
-        className="py-20 px-6 bg-gray-950"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-      >
-        <div className="max-w-6xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-12">Our Services</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {services.map(({ Icon, title, desc }, i) => (
-              <motion.div
-                key={i}
-                className="bg-gray-800 p-6 rounded-xl hover:shadow-xl transition"
-                custom={i}
-                variants={fadeInUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-              >
-                <Icon className="text-4xl text-yellow-500 mb-4 mx-auto" />
-                <h4 className="text-xl font-semibold mb-2">{title}</h4>
-                <p className="text-gray-400 text-sm">{desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </motion.section>
 
       {/* WHY CHOOSE US */}
       <motion.section

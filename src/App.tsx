@@ -7,7 +7,7 @@ import Scroll from "./components/Scroll"; // <-- Import
 
 const App = () => {
   return (
-    <div className="">
+    <div className=" pl-8">
       <Scroll />
       <Routes>
         <Route path="/" element={<Home />} />
