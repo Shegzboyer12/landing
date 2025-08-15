@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { assets } from "../asset/assets"; // Update with actual path
 import { Link } from "react-router-dom";
+import Header from "./Header";
 
 const Stickylogo = () => {
   const [isSticky, setIsSticky] = useState(false);
@@ -23,13 +24,17 @@ const Stickylogo = () => {
       }`}
     >
       <div className="flex items-center gap-2">
+        <div className="flex gap-2">
         <img
           src={assets.black_logo}
           alt="Black Silicon Logo"
           className="w-16 h-auto"
         />
+        <div className="flex items-center gap-[990px]">
         <h1 className="text-white text-2xl font-bold">Black Silicon</h1>
-      
+      <Header />
+      </div>
+      </div>
 
       <div className="flex items-center gap-6 mr-5">
         <div className="group relative">

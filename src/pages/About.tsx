@@ -1,295 +1,176 @@
+import { assets } from "../asset/assets";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import { assets } from "../asset/assets";
-import Expertise from "../components/Expertise";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import CountUp from "react-countup";
-import { Link } from "react-router-dom";
+import { useEffect } from "react";
 
+// Fake data
+const services = [
+  { title: "Cloud Infrastructure", desc: "Scalable, secure, and efficient cloud solutions tailored to your business needs." },
+  { title: "AI & Machine Learning", desc: "Data-driven intelligence to automate workflows and predict market trends." },
+  { title: "Cybersecurity", desc: "Advanced threat detection and prevention strategies to safeguard your assets." },
+];
 
-// Animation Variants
-const fadeLeft = {
-  hidden: { opacity: 0, x: -50 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.7 } },
-};
+const stats = [
+  { num: 250, label: "Projects Completed" },
+  { num: 50, label: "Global Clients" },
+  { num: 15, label: "Years in Business" },
+];
 
-const fadeRight = {
-  hidden: { opacity: 0, x: 50 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.7 } },
-};
+const timeline = [
+  { year: "2010", event: "Founded as a small IT consultancy" },
+  { year: "2015", event: "Expanded into cloud computing solutions" },
+  { year: "2018", event: "Opened offices in 3 continents" },
+  { year: "2023", event: "Launched AI-driven enterprise products" },
+];
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 50 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.7 } },
-};
+const testimonials = [
+  { name: "Sarah M.", company: "TechNova", text: "Black Silicon transformed our infrastructure. The team is world-class!" },
+  { name: "James K.", company: "FinServe", text: "Their AI integration saved us millions. Incredible expertise." },
+  { name: "Lara P.", company: "MediTech", text: "Cybersecurity from Black Silicon is unmatched in the industry." },
+];
 
-const services =[
-   {
-    title: "Artificial Intelligence & Data Intelligence",
-    items: [
-      "AI-powered payment fraud detection",
-      "Predictive analytics and data mining",
-      "Natural language processing (NLP)",
-      "Conversational AI and voice assistants",
-    ],
-  },
-  {
-    title: "Fintech & Payment Technologies",
-    items: [
-      "Payment switching and gateway development",
-      "Integration with Visa, Mastercard, UnionPay, and NIBSS",
-      "Mobile money, USSD, and PSP systems",
-      "Financial inclusion solutions for emerging markets",
-    ],
-  },
-   {
-    title: "Telecoms Messaging & VAS",
-    items: [
-      "SMS, USSD, WhatsApp, and Voice solutions",
-      "VAS aggregation platforms (licensed under NCC Nigeria)",
-      "NanoBox: high-performance telecom messaging engine",
-      "Gaming, digital subscription, and enterprise alerts",
-    ],
-  },
-  {
-    title: "Enterprise Software & Digital Transformation",
-    items: [
-      "Custom enterprise application development",
-      "SaaS, PaaS, and serverless architecture",
-      "Blockchain and edge computing integration",
-      "Agile delivery, CI/CD pipelines",
-    ],
-  },
-]
+const partners = [
+  assets.access_solutions_logo,
+  assets.alaje_logo,
+  assets.etranzact,
+  assets.interconnect,
+  assets.netapps,
+  assets.onwl,
+  assets.resident_fintech,
+];
 
-const About = () => {
+export default function About() {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
-    <div>
+    <>
       <Header />
 
-      {/* ABOUT SECTION */}
-      <motion.div
-        className="py-8 text-gray-300"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={fadeLeft}
+      {/* Hero Section */}
+      <section 
+        className="relative h-[65vh] flex items-center justify-center bg-cover bg-center" 
+        style={{ backgroundImage: `url(${assets.Network})` }}
       >
-        <p className="text-sm text-orange-500 font-semibold mb-2 ml-4">About</p>
-        <h3 className="text-5xl font-bold text-white mb-6 ml-4">Who We Are</h3>
-        <p className="ml-4 mb-4 w-full md:w-7/12 lg:w-5/12">
-          Black Silicon is a leading multi-regional technology solutions provider. We specialize in AI innovation, fintech platforms, telecom messaging systems, and enterprise-grade software, empowering governments, financial institutions, and startups to navigate the future of digital transformation.
-        </p>
-      </motion.div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-black/90 z-0" />
+        <motion.div 
+          initial={{ opacity: 0, y: 50 }} 
+          animate={{ opacity: 1, y: 0 }} 
+          transition={{ duration: 0.8 }} 
+          className="relative z-10 text-center px-4"
+        >
+          <h1 className="text-5xl md:text-7xl font-extrabold text-white">
+            About <span className="text-orange-500">Black Silicon</span>
+          </h1>
+          <p className="mt-4 text-lg max-w-2xl mx-auto text-gray-300">
+            Leading the future of technology through innovation, expertise, and passion.
+          </p>
+          <Link 
+            to="#services" 
+            className="mt-8 inline-block bg-orange-500 hover:bg-orange-600 px-8 py-3 rounded-full font-semibold transition transform hover:scale-105"
+          >
+            Discover Our Work
+          </Link>
+        </motion.div>
+      </section>
 
-      {/* SCROLLING LOGOS */}
-      <motion.div
-        className="whitespace-nowrap py-8"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        variants={fadeRight}
-      >
-        <ul className="flex gap-20 animate-scroll items-center">
-          {[assets.access_solutions_logo, assets.alaje_logo, assets.etranzact, assets.interconnect, assets.netapps, assets.onwl, assets.resident_fintech].map((src, i) => (
-            <li key={i}>
-              <img src={src} alt={`Logo ${i}`} className="w-44" />
-            </li>
+      {/* Services */}
+      <section id="services" className="bg-black py-20 px-6">
+        <div className="max-w-6xl mx-auto text-center mb-12">
+          <h2 className="text-4xl font-bold text-white">What We Do</h2>
+          <p className="text-gray-400 mt-2">Our core services designed for modern enterprises</p>
+        </div>
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {services.map((s, i) => (
+            <motion.div 
+              key={i}
+              whileHover={{ scale: 1.05, rotate: 1 }} 
+              transition={{ type: "spring", stiffness: 300 }}
+              className="bg-gray-900/80 backdrop-blur-lg border border-gray-700 rounded-xl p-6 shadow-xl hover:shadow-orange-500/20"
+            >
+              <h3 className="text-2xl font-semibold text-white mb-2">{s.title}</h3>
+              <p className="text-gray-400">{s.desc}</p>
+            </motion.div>
           ))}
-        </ul>
-      </motion.div>
-
-      <hr className="my-6 border-gray-700 max-w-7xl mx-auto" />
-
-      {/* VISION + MISSION + PRESENCE */}
-      <motion.div
-        className="text-gray-300"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        variants={fadeUp}
-      >
-        <div className="flex flex-col items-center py-8">
-          <p className="text-md text-orange-500 font-semibold mb-2 ml-4">Our Vision</p>
-          <p className="ml-4 mb-4 w-full md:w-7/12 lg:w-8/12">
-            To be the foremost global innovator, empowering businesses with advanced technology solutions and fostering a world where efficiency, security, and innovation converge.
-          </p>
         </div>
-        <div className="flex flex-col items-center py-8">
-          <p className="text-md text-orange-500 font-semibold mb-2 ml-4">Our Mission</p>
-          <p className="ml-4 mb-4 w-full md:w-7/12 lg:w-8/12">
-            At Black Silicon Limited, our mission is to transform industries through cutting-edge technology solutions. We are committed to providing exceptional software products and business process automation services that drive operational excellence and growth for our clients.
-          </p>
-          <p className="ml-4 mb-4 w-full md:w-7/12 lg:w-8/12">
-            Our dedicated team of skilled professionals, guided by our core values of quality, innovation, satisfaction, ethics, and security, strives to create a future where businesses thrive in the digital era.
-          </p>
+      </section>
+
+      {/* Stats */}
+      <section className="bg-gray-900 py-20 flex flex-wrap gap-12 justify-center text-center relative">
+        {stats.map((stat, i) => (
+          <motion.div 
+            key={i} 
+            whileInView={{ y: [20, 0], opacity: [0, 1] }} 
+            transition={{ duration: 0.5, delay: i * 0.2 }}
+            className="relative"
+          >
+            <div className="absolute -inset-4 bg-orange-500/30 blur-2xl rounded-full animate-pulse" />
+            <h3 className="text-6xl font-extrabold text-white relative">
+              <CountUp end={stat.num} duration={2} />+
+            </h3>
+            <p className="text-orange-400 font-medium relative">{stat.label}</p>
+          </motion.div>
+        ))}
+      </section>
+
+      {/* Timeline */}
+      <section className="bg-black py-20 px-6">
+        <div className="max-w-6xl mx-auto mb-12 text-center">
+          <h2 className="text-4xl font-bold text-white">Our Journey</h2>
+          <p className="text-gray-400 mt-2">Milestones that shaped who we are</p>
         </div>
-        <div className="flex flex-col items-center py-8">
-          <p className="text-md text-orange-500 font-semibold mb-2 ml-4">Our Presence</p>
-          <p className="ml-4 mb-4 w-full md:w-7/12 lg:w-8/12">
-            With a branch office in London, United Kingdom, Nigeria, Ghana and our head office in USA, Black Silicon operates on a global scale.
-          </p>
-        </div>
-      </motion.div>
-
-      <hr className="my-6 border-gray-700 max-w-7xl mx-auto" />
-
-  {/* SERVICES */}
-<motion.div
-  className="py-8 text-gray-300"
-  initial="hidden"
-  whileInView="visible"
-  viewport={{ once: true }}
-  variants={fadeLeft}
->
-  <p className="text-md text-orange-500 font-semibold mb-2 ml-5">Our Services</p>
-  <h1 className="text-7xl font-bold ml-5">WHAT WE DO</h1>
-
-  {/* Domains of Expertise */}
-  <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-6 p-6 text-gray-200">
-    {services.map((service, i) => (
-      <motion.div
-        key={i}
-        className="bg-[#101c1c] rounded-xl p-6 shadow-md hover:shadow-lg hover:shadow-orange-500/10 transition duration-300"
-        whileHover={{ scale: 1.02 }}
-        transition={{ type: "spring", stiffness: 300 }}
-      >
-        <h3 className="text-xl font-bold text-orange-500">{service.title}</h3>
-        <ul className="list-disc list-inside leading-relaxed mt-2 font-semibold">
-          {service.items.map((item, idx) => (
-            <li key={idx}>{item}</li>
+        <div className="max-w-4xl mx-auto space-y-8">
+          {timeline.map((t, i) => (
+            <motion.div 
+              key={i} 
+              initial={{ opacity: 0, x: i % 2 === 0 ? -50 : 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6 }}
+              className="flex items-center gap-6"
+            >
+              <div className="flex-shrink-0 w-20 h-20 flex items-center justify-center bg-orange-500 text-white font-bold rounded-full">
+                {t.year}
+              </div>
+              <p className="text-gray-300 text-lg">{t.event}</p>
+            </motion.div>
           ))}
-        </ul>
-      </motion.div>
-    ))}
-  </div>
-</motion.div>
+        </div>
+      </section>
 
+      {/* Testimonials */}
+      <section className="bg-gray-900 py-20 px-6">
+        <div className="max-w-6xl mx-auto mb-12 text-center">
+          <h2 className="text-4xl font-bold text-white">What Our Clients Say</h2>
+        </div>
+        <div className="max-w-4xl mx-auto grid md:grid-cols-3 gap-8">
+          {testimonials.map((t, i) => (
+            <motion.div 
+              key={i} 
+              whileHover={{ scale: 1.05 }}
+              className="bg-gray-800 p-6 rounded-xl shadow-lg"
+            >
+              <p className="text-gray-300 italic">"{t.text}"</p>
+              <h4 className="mt-4 font-semibold text-white">{t.name}</h4>
+              <span className="text-orange-400 text-sm">{t.company}</span>
+            </motion.div>
+          ))}
+        </div>
+      </section>
 
-      <hr className="my-6 border-gray-700 max-w-7xl mx-auto" />
-
-      {/* STATS */}
-      <motion.div
-  className="py-8 text-gray-300 flex flex-col lg:flex-row gap-16 lg:gap-96 items-center"
-  initial="hidden"
-  whileInView="visible"
-  viewport={{ once: true }}
-  variants={fadeRight}
->
-  <div>
-    <p className="text-sm text-orange-500 font-semibold mb-2 ml-4">Stats</p>
-    <h3 className="text-5xl font-bold text-white mb-6 ml-4 w-96">
-      We ensure that all our services offer value.
-    </h3>
-  </div>
-
-  <div className="grid grid-cols-2 gap-12">
-    <div>
-      <div className="flex items-center">
-        <p className="text-5xl font-bold">
-          <CountUp start={0} end={5} duration={2} enableScrollSpy scrollSpyDelay={200} />
-        </p>
-        <p className="text-3xl font-bold mt-3">+</p>
-      </div>
-      <span className="font-semibold text-xl">Total Years In The Business</span>
-    </div>
-
-    <div>
-      <div className="flex items-center">
-        <p className="text-5xl font-bold">
-          <CountUp start={0} end={25} duration={1} enableScrollSpy scrollSpyDelay={200} />
-        </p>
-        <p className="text-3xl font-bold mt-3">+</p>
-      </div>
-      <span className="font-semibold text-xl">Unique Projects & Clients</span>
-    </div>
-
-    <div>
-      <div className="flex items-center">
-        <p className="text-5xl font-bold">
-          <CountUp start={0} end={5} duration={2} enableScrollSpy scrollSpyDelay={200} />
-        </p>
-        <p className="text-3xl font-bold mt-3">+</p>
-      </div>
-      <span className="font-semibold text-xl">World Wide Total Branch</span>
-    </div>
-  </div>
-</motion.div>
-
-
-      {/* EXPERTISE */}
-      <motion.div
-        className="py-8 text-gray-300"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        variants={fadeUp}
-      >
-        <p className="text-sm text-orange-500 font-semibold mb-2 ml-4">Our Expertise</p>
-        <h3 className="text-5xl font-bold text-white mb-6 ml-4">With Extensive Experience</h3>
-        <Expertise />
-      </motion.div>
-      {/* OUR CULTURE */}
-<motion.div
-  className="py-8 text-gray-300"
-  initial="hidden"
-  whileInView="visible"
-  viewport={{ once: true }}
-  variants={fadeUp}
->
-  <p className="text-sm text-orange-500 font-semibold mb-2 ml-4">Our Culture</p>
-  <h3 className="text-5xl font-bold text-white mb-6 ml-4">Innovation is Our DNA</h3>
-  <div className="ml-4 mb-4 w-full md:w-10/12 lg:w-8/12">
-    <p className="mb-4">
-      At Black Silicon, innovation is more than a buzzword—it’s our DNA. We foster a culture of excellence, inclusion, and impact, where ideas thrive, learning is constant, and every team member contributes to shaping Africa’s digital future.
-    </p>
-    <ul className="list-disc list-inside space-y-2 font-semibold">
-      <li>💡 <strong>Innovation</strong> – We embrace curiosity and forward-thinking.</li>
-      <li>🤝 <strong>Collaboration</strong> – Great ideas emerge from great teamwork.</li>
-      <li>🛡️ <strong>Integrity</strong> – We lead with ethics, trust, and transparency.</li>
-      <li>🌍 <strong>Impact</strong> – We focus on solutions that empower economies and people.</li>
-      <li>📈 <strong>Growth</strong> – We invest in our people through mentorship and upskilling.</li>
-    </ul>
-    <p className="mt-4 italic font-light">“We’re not just building software—we’re building the future.” — Dr. Richard Omoniyi, CEO</p>
-  </div>
-</motion.div>
-{/* CAREERS */}
-<motion.div
-  className="py-8 text-gray-300"
-  initial="hidden"
-  whileInView="visible"
-  viewport={{ once: true }}
-  variants={fadeRight}
->
-  <p className="text-sm text-orange-500 font-semibold mb-2 ml-4">Careers</p>
-  <h3 className="text-5xl font-bold text-white mb-6 ml-4">Join the Future of Technology</h3>
-  <div className="ml-4 mb-4 w-full md:w-10/12 lg:w-8/12">
-    <p className="mb-4">
-      At Black Silicon, we don’t just build software—we architect the digital economy. We're always looking for forward-thinking minds ready to explore AI, fintech, and telecom innovation.
-    </p>
-    <p className="mb-4">
-      Whether you're a coder, analyst, product manager, or strategist, there's a place for you in our mission to transform businesses across Africa and beyond.
-    </p>
-    <ul className="list-disc list-inside space-y-2 font-semibold">
-      <li>🌍 Work on national and international tech projects</li>
-      <li>🏠 Hybrid/remote-friendly teams across continents</li>
-      <li>📊 AI and data science-focused career growth</li>
-      <li>💼 Inclusive and impact-driven work culture</li>
-    </ul>
-    <p className="mt-4">
-      🔗 <strong>Explore open roles:</strong>{" "}
-      <Link to="mailto:careers@blacksillicon.com" className="text-orange-500 underline">
-        careers@blacksillicon.com
-      </Link>
-    </p>
-  </div>
-</motion.div>
-
-      <hr className="my-6 border-gray-700 max-w-7xl mx-auto" />
+      {/* Partners */}
+      <section className="bg-orange-800 py-12 overflow-hidden">
+        <div className="flex gap-12 animate-marquee">
+          {partners.map((logo, i) => (
+            <img key={i} src={logo} alt={`Partner ${i}`} className="w-36 h-20 grayscale hover:grayscale-0 transition" />
+          ))}
+        </div>
+      </section>
 
       <Footer />
-    </div>
+    </>
   );
-};
-
-export default About;
+}

@@ -1,85 +1,78 @@
 import { assets } from "../asset/assets";
 import { Link } from "react-router-dom";
+import { FaFacebookF, FaTwitter, FaLinkedinIn, FaInstagram, FaEnvelope, FaPhoneAlt, FaMapMarkerAlt } from "react-icons/fa";
+import { useState } from "react";
 
 const Footer = () => {
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    setSubscribed(true);
+    setEmail("");
+    setTimeout(() => setSubscribed(false), 3000); // Hide after 3s
+  };
+
   return (
-    <footer className="text-white py-8 bg-black">
-      {/* Top Section */}
-      <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 text-gray-300 mb-8">
+    <footer className="text-white pt-12 bg-gradient-to-b from-gray-900 to-black">
+      <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-5 gap-8 text-gray-300 mb-10">
         
-        {/* Logo & Name */}
-        <div>
-          <Link
-            to="/"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="inline-block"
-          >
-            <img
-              className="w-20"
-              src={assets.black_logo}
-              alt="Black Silicon Logo"
-            />
-            <h1 className="text-2xl font-serif mt-2">Black Silicon</h1>
+        {/* Logo & About */}
+        <div className="col-span-2">
+          <Link to="/" className="inline-flex items-center gap-2" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+            <img className="w-10" src={assets.black_logo} alt="Black Silicon Logo" />
+            <h1 className="text-2xl font-bold">Black Silicon</h1>
           </Link>
+          <p className="mt-3 text-sm leading-relaxed">
+            Empowering innovation with top-notch IT services, training, and advisory solutions across the globe.
+          </p>
         </div>
 
-        {/* Our Services & Values */}
-        <div className="flex gap-12">
-          <div>
-            <h2 className="text-gray-400 font-bold mb-2">Our Services</h2>
-            <ul className="text-lg space-y-1">
-              <li>IT Platform Deployment and Support</li>
-              <li>Research and Development</li>
-              <li>Training & Strategic Representation</li>
-              <li>Advisory Services</li>
-              <li>Compliance Advisory</li>
-            </ul>
-          </div>
-
-          <div>
-            <h2 className="text-gray-400 font-bold mb-2">Our Values</h2>
-            <ul className="text-lg space-y-1">
-              <li>Quality</li>
-              <li>Innovation</li>
-              <li>Satisfaction</li>
-              <li>Ethics</li>
-              <li>Security</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      {/* Divider */}
-      <hr className="border-gray-700 max-w-7xl mx-auto mb-8" />
-
-      {/* Office Addresses */}
-      <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 text-gray-300 mb-8">
-        
+        {/* Quick Links */}
         <div>
-          <h3 className="text-white font-semibold mb-2">United States</h3>
-          <p>16 Airway Circle Towson</p>
-          <p>21286, Maryland</p>
+          <h2 className="text-gray-400 font-bold mb-4">Quick Links</h2>
+          <ul className="space-y-2">
+            <li><Link to="/about" className="hover:text-orange-500 transition">About Us</Link></li>
+            <li><Link to="/services" className="hover:text-orange-500 transition">Services</Link></li>
+            <li><Link to="/contact" className="hover:text-orange-500 transition">Contact</Link></li>
+            <li><Link to="mailto:careers@blacksillicon.com" className="hover:text-orange-500 transition">Careers</Link></li>
+          </ul>
         </div>
 
+        {/* Contact Info */}
         <div>
-          <h3 className="text-white font-semibold mb-2">United Kingdom</h3>
-          <p>5, Landmann House</p>
-          <p>Bermondsey SE16 3PF</p>
-          <p>London</p>
+          <h2 className="text-gray-400 font-bold mb-4">Contact</h2>
+          <ul className="space-y-2 text-sm">
+            <li className="flex items-center gap-2"><FaMapMarkerAlt className="text-orange-500" /> 123 Tech Street, Lagos, Nigeria</li>
+            <li className="flex items-center gap-2"><FaPhoneAlt className="text-orange-500" /> +234 800 000 0000</li>
+            <li className="flex items-center gap-2"><FaEnvelope className="text-orange-500" /> info@blacksilicon.com</li>
+          </ul>
         </div>
 
+        {/* Newsletter */}
         <div>
-          <h3 className="text-white font-semibold mb-2">Ghana</h3>
-          <p>3rd floor, Heritage Tower</p>
-          <p>Ridge, Greater Accra</p>
-          <p>Accra, Ghana</p>
-          <p className="mt-1">+233 806 424 4726</p>
-        </div>
-
-        <div>
-          <h3 className="text-white font-semibold mb-2">Nigeria</h3>
-          <p>2nd floor, 75 CMD Road, Lagos</p>
-          <p className="mt-1">+234 903 499 1956</p>
+          <h2 className="text-gray-400 font-bold mb-4">Subscribe</h2>
+          <p className="text-sm mb-3">
+            Get the latest updates, insights, and offers straight to your inbox.
+          </p>
+          <form onSubmit={handleSubscribe} className="flex">
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Your email"
+              className="w-full px-3 py-2 rounded-l-lg text-black focus:outline-none"
+              required
+            />
+            <button
+              type="submit"
+              className="bg-orange-700 px-4 py-2 rounded-r-lg hover:bg-orange-800 transition"
+            >
+              Subscribe
+            </button>
+          </form>
+          {subscribed && <p className="text-green-500 text-sm mt-2">✅ Subscription successful!</p>}
         </div>
       </div>
 
@@ -87,16 +80,33 @@ const Footer = () => {
       <hr className="border-gray-700 max-w-7xl mx-auto mb-6" />
 
       {/* Bottom Section */}
-      <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400 gap-4">
-        <p>© 2025 Black Silicon. All rights reserved.</p>
+      <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400 gap-4 pb-6">
+        <p>© {new Date().getFullYear()} Black Silicon. All rights reserved.</p>
+
+        {/* Social Icons */}
         <div className="flex items-center space-x-4">
-          <Link to="/terms-of-service" className="hover:text-white">
-            Terms of Service
-          </Link>
+          {[
+            { icon: <FaFacebookF />, link: "#", name: "Facebook" },
+            { icon: <FaTwitter />, link: "#", name: "Twitter" },
+            { icon: <FaLinkedinIn />, link: "#", name: "LinkedIn" },
+            { icon: <FaInstagram />, link: "#", name: "Instagram" },
+          ].map((social, i) => (
+            <a
+              key={i}
+              href={social.link}
+              title={social.name}
+              className="p-2 bg-gray-800 rounded-full hover:bg-orange-600 transition transform hover:scale-110"
+            >
+              {social.icon}
+            </a>
+          ))}
+        </div>
+
+        {/* Policies */}
+        <div className="flex items-center space-x-4">
+          <Link to="/terms-of-service" className="hover:text-orange-500">Terms of Service</Link>
           <span className="text-gray-500">|</span>
-          <Link to="/privacy-policy" className="hover:text-white">
-            Privacy Policy
-          </Link>
+          <Link to="/privacy-policy" className="hover:text-orange-500">Privacy Policy</Link>
         </div>
       </div>
     </footer>

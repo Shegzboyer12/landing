@@ -44,7 +44,7 @@ const cardVariants = {
 
 const Expertise = () => {
   return (
-    <div className="py-12 text-gray-300 px-4 md:px-16 w-fit bg-black">
+    <div className="py-12 text-gray-300 px-4 md:px-16 bg-black">
       <div className="grid md:grid-cols-4 gap-8 max-w-7xl mx-auto">
         {services.map((service, i) => (
           <motion.div

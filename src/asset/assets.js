@@ -34,4 +34,4 @@ export const assets = {
     dropdown_icon,
     John,
     data
-}
+};
